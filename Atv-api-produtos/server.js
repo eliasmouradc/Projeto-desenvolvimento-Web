@@ -1,8 +1,10 @@
 const express = require("express");
 const app = express();
 const PORTA = 3000;
+const cors = require("cors");
 
 app.use(express.json());
+app.use(cors());
 
 app.listen(PORTA , () =>{
     console.log(`Servidor executando na porta ${PORTA}`);
@@ -31,10 +33,15 @@ app.get("/api/produtos/:id", (req, res) =>{
 });
 
 app.post("/api/produtos", (req, res) =>{
-    const novoProduto = req.body;
+    const novoProduto = {
+        id: Math.max(...produtos.map((produto)=>produto.id),0)+1,
+        nome:req.body.nome,
+        preco:req.body.preco
+    };
     produtos.push(novoProduto);
     res.status(201).json(novoProduto);
 });
+
 
 app.put("/api/produtos/:id",(req, res) =>{
    // console.log("PUT FOI CHAMADO");

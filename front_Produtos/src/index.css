@@ -1,0 +1,25 @@
+
+:root {
+  font-family: Arial, sans-serif;
+  color: #333;
+  background-color: #f0f5f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+h1,
+h2 {
+  font-family: Arial, sans-serif;
+  letter-spacing: normal;
+}
