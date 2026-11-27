@@ -23,7 +23,7 @@ function App(){
       }
     }
 
-    async function cadastrar(e){     
+    async function cadastrar(e){
       e.preventDefault();
 
       if(nome === ''||preco ===''){
